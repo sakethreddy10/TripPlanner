@@ -9,10 +9,10 @@ export default function Footer() {
         <div className="flex flex-col md:flex-row justify-between items-center gap-6">
           <div className="flex items-center space-x-2">
             <Logo className="h-6 w-6 text-primary" />
-            <span className="font-bold text-lg font-headline">Trip Planner</span>
+            <span className="font-bold text-lg font-headline">Make Your Trip</span>
           </div>
           <p className="text-sm text-muted-foreground">
-            © {new Date().getFullYear()} Trip Planner. All rights reserved.
+            © {new Date().getFullYear()} Make Your Trip. All rights reserved.
           </p>
           <div className="flex items-center space-x-4">
             <Link href="#" aria-label="Twitter">

@@ -7,7 +7,7 @@ import { cn } from '@/lib/utils';
 import { Poppins } from 'next/font/google'
 
 export const metadata: Metadata = {
-  title: 'Trip Planner',
+  title: 'Make Your Trip',
   description: 'Your ultimate travel planning assistant. Find the best flights, hotels, and package deals.',
 };
 

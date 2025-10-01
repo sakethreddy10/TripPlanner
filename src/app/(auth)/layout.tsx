@@ -11,7 +11,7 @@ export default function AuthLayout({
        <div className="absolute top-8 left-8">
             <Link href="/" className="flex items-center space-x-2 text-foreground/80 hover:text-foreground">
                 <Logo className="h-6 w-6" />
-                <span className="font-bold font-headline">Trip Planner</span>
+                <span className="font-bold font-headline">Make Your Trip</span>
             </Link>
         </div>
       {children}

@@ -24,7 +24,7 @@ export default function Header() {
           <Link href="/" className="mr-6 flex items-center space-x-2">
             <Logo className="h-6 w-6 text-primary" />
             <span className="hidden font-bold sm:inline-block font-headline">
-              Trip Planner
+              Make Your Trip
             </span>
           </Link>
           <nav className="flex items-center space-x-6 text-sm font-medium">
@@ -55,7 +55,7 @@ export default function Header() {
             <SheetContent side="left">
               <Link href="/" className="mr-6 flex items-center space-x-2 mb-6">
                 <Logo className="h-6 w-6 text-primary" />
-                <span className="font-bold font-headline">Trip Planner</span>
+                <span className="font-bold font-headline">Make Your Trip</span>
               </Link>
               <nav className="flex flex-col space-y-4">
                 {navLinks.map((link) => (
