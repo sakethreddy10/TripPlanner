@@ -17,7 +17,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import type { FlightSearchWithReasoningOutput } from "@/ai/flows/flight-search-with-reasoning";
 import type { SuggestTravelPackagesOutput } from "@/ai/flows/ai-powered-package-deals";
 import type { Hotel } from "@/lib/types";
-import { Plane, BedDouble, Package } from "lucide-react";
+import { Plane, BedDouble, Package, Building, Send } from "lucide-react";
 
 type SearchResults = FlightSearchWithReasoningOutput | SuggestTravelPackagesOutput | { hotels: Hotel[] };
 
@@ -35,7 +35,7 @@ export default function Home() {
 
   return (
     <div className="flex flex-col gap-8">
-      <section className="relative h-[400px] w-full">
+      <section className="relative h-[560px] w-full">
         {heroImage && (
           <Image
             src={heroImage.imageUrl}
@@ -45,36 +45,36 @@ export default function Home() {
             className="object-cover"
           />
         )}
-        <div className="absolute inset-0 bg-black/40" />
+        <div className="absolute inset-0 bg-black/50" />
         <div className="relative z-10 flex h-full flex-col items-center justify-center text-center text-white">
-          <h1 className="text-4xl font-bold tracking-tight md:text-5xl lg:text-6xl font-headline">
-            Your Journey Begins Here
-          </h1>
-          <p className="mt-4 max-w-2xl text-lg md:text-xl">
-            Find the best deals on flights, hotels, and holiday packages.
-          </p>
+          <div className="container mx-auto px-4">
+            <Card className="p-2 sm:p-4 bg-white/10 backdrop-blur-sm border-white/20">
+              <Tabs defaultValue={activeTab} onValueChange={setActiveTab} className="w-full">
+                <TabsList className="grid w-full grid-cols-4 bg-transparent mb-4">
+                  <TabsTrigger value="flights" className="text-white data-[state=active]:bg-white/90 data-[state=active]:text-primary"><Plane className="mr-2 h-4 w-4" /> Flights</TabsTrigger>
+                  <TabsTrigger value="hotels" className="text-white data-[state=active]:bg-white/90 data-[state=active]:text-primary"><BedDouble className="mr-2 h-4 w-4" /> Hotels</TabsTrigger>
+                  <TabsTrigger value="packages" className="text-white data-[state=active]:bg-white/90 data-[state=active]:text-primary"><Package className="mr-2 h-4 w-4" /> Packages</TabsTrigger>
+                   <TabsTrigger value="homestays" className="text-white data-[state=active]:bg-white/90 data-[state=active]:text-primary"><Building className="mr-2 h-4 w-4" /> Homestays</TabsTrigger>
+                </TabsList>
+                <TabsContent value="flights" className="pt-4">
+                  <FlightSearchForm setLoading={setLoading} setResults={handleSetResults} searchFlightsAction={searchFlights} />
+                </TabsContent>
+                <TabsContent value="hotels" className="pt-4">
+                  <HotelSearchForm setLoading={setLoading} setResults={(data) => handleSetResults(data ? { hotels: data } : null)} />
+                </TabsContent>
+                <TabsContent value="packages" className="pt-4">
+                  <PackageSearchForm setLoading={setLoading} setResults={handleSetResults} searchPackagesAction={searchPackages} />
+                </TabsContent>
+                 <TabsContent value="homestays" className="pt-4">
+                  <div className="text-center p-8 text-white">
+                    <h3 className="text-2xl font-bold">Coming Soon</h3>
+                    <p>Our homestays portal is under construction. Stay tuned for cozy and affordable stays!</p>
+                  </div>
+                </TabsContent>
+              </Tabs>
+            </Card>
+          </div>
         </div>
-      </section>
-
-      <section className="container -mt-32 relative z-20">
-        <Card className="p-4 md:p-6 shadow-2xl">
-          <Tabs defaultValue={activeTab} onValueChange={setActiveTab} className="w-full">
-            <TabsList className="grid w-full grid-cols-3 bg-muted/50">
-              <TabsTrigger value="flights"><Plane className="mr-2 h-4 w-4" /> Flights</TabsTrigger>
-              <TabsTrigger value="hotels"><BedDouble className="mr-2 h-4 w-4" /> Hotels</TabsTrigger>
-              <TabsTrigger value="packages"><Package className="mr-2 h-4 w-4" /> Packages</TabsTrigger>
-            </TabsList>
-            <TabsContent value="flights" className="pt-4">
-              <FlightSearchForm setLoading={setLoading} setResults={handleSetResults} searchFlightsAction={searchFlights} />
-            </TabsContent>
-            <TabsContent value="hotels" className="pt-4">
-              <HotelSearchForm setLoading={setLoading} setResults={(data) => handleSetResults(data ? { hotels: data } : null)} />
-            </TabsContent>
-            <TabsContent value="packages" className="pt-4">
-              <PackageSearchForm setLoading={setLoading} setResults={handleSetResults} searchPackagesAction={searchPackages} />
-            </TabsContent>
-          </Tabs>
-        </Card>
       </section>
 
       <section className="container min-h-[400px] pb-16">
@@ -86,12 +86,26 @@ export default function Home() {
             {activeTab === 'packages' && 'packages' in results && <PackageResults data={results} />}
           </>
         )}
-         {!loading && !results && activeTab === 'hotels' && (
+         {!loading && !results && (
            <div className="text-center text-muted-foreground pt-8">
-            <h2 className="text-2xl font-semibold text-foreground mb-2">Welcome to Hotel Search</h2>
-            <p>Click "Search" to see a list of our finest partner hotels.</p>
+            <h2 className="text-2xl font-semibold text-foreground mb-2">Search to discover</h2>
+            <p>Your travel results will appear here.</p>
            </div>
          )}
+      </section>
+
+      <section className="bg-muted py-16">
+        <div className="container mx-auto px-4 text-center">
+          <h2 className="text-3xl font-bold mb-4">Get the best deals delivered to your inbox</h2>
+          <p className="text-muted-foreground mb-8 max-w-2xl mx-auto">Sign up for our newsletter and we'll send you the best deals on flights, hotels, and packages.</p>
+          <div className="flex max-w-md mx-auto">
+            <input type="email" placeholder="Enter your email" className="w-full px-4 py-2 rounded-l-md border border-r-0 focus:outline-none focus:ring-2 focus:ring-primary"/>
+            <button className="bg-primary text-primary-foreground px-6 py-2 rounded-r-md hover:bg-primary/90 transition-colors flex items-center gap-2">
+              <Send className="h-4 w-4" />
+              Subscribe
+            </button>
+          </div>
+        </div>
       </section>
     </div>
   );
