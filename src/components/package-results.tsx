@@ -5,6 +5,7 @@ import Image from "next/image";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import type { SuggestTravelPackagesOutput } from "@/ai/flows/ai-powered-package-deals";
+import { Badge } from "./ui/badge";
 
 type PackageResultsProps = {
     data: SuggestTravelPackagesOutput;
@@ -33,12 +34,16 @@ export default function PackageResults({ data }: PackageResultsProps) {
                                 fill
                                 className="object-cover"
                             />
+                             <div className="absolute top-2 right-2 bg-background/80 text-foreground text-xs font-bold py-1 px-2 rounded-full">{pkg.duration}</div>
                         </div>
                         <CardHeader>
                             <CardTitle>{pkg.name}</CardTitle>
                         </CardHeader>
-                        <CardContent className="flex-grow">
+                        <CardContent className="flex-grow space-y-4">
                             <p className="text-muted-foreground text-sm">{pkg.description}</p>
+                            <div className="flex flex-wrap gap-2">
+                                {pkg.tags.map(tag => <Badge key={tag} variant="secondary">{tag}</Badge>)}
+                            </div>
                         </CardContent>
                         <CardFooter className="flex justify-between items-center bg-muted/50 p-4">
                              <p className="text-xl font-bold">${pkg.price}<span className="text-sm font-normal text-muted-foreground">/person</span></p>

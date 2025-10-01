@@ -1,14 +1,19 @@
 "use client"
 
 import Link from "next/link";
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { ArrowRight, Info, Plane } from "lucide-react";
-import type { FlightSearchWithReasoningOutput } from "@/ai/flows/flight-search-with-reasoning";
+import { ArrowRight, Info, Plane, Clock, Landmark } from "lucide-react";
+import type { FlightWithDetails } from "@/ai/flows/flight-search-with-reasoning";
 
 type FlightResultsProps = {
-    data: FlightSearchWithReasoningOutput;
+    data: {
+        flightOptions: FlightWithDetails[];
+        nearbyAirportsConsidered?: string[];
+        flexibleDatesUsed?: boolean;
+        alternativeRoutesSuggested?: string[];
+    };
 }
 
 export default function FlightResults({ data }: FlightResultsProps) {
@@ -41,31 +46,49 @@ export default function FlightResults({ data }: FlightResultsProps) {
             
             <div className="space-y-4">
                 {data.flightOptions.map((flight, index) => (
-                    <Card key={index} className="flex flex-col md:flex-row items-start md:items-center justify-between p-4 transition-shadow hover:shadow-md">
-                        <div className="flex items-center gap-4 flex-1">
-                            <Plane className="h-8 w-8 text-primary"/>
-                            <div>
-                                <p className="font-semibold text-lg">{flight.airline}</p>
-                                <p className="text-sm text-muted-foreground">{flight.flightNumber}</p>
+                    <Card key={index} className="transition-shadow hover:shadow-lg">
+                        <div className="p-4 grid grid-cols-1 md:grid-cols-6 gap-4 items-center">
+                            <div className="md:col-span-2 flex items-center gap-4">
+                                <Plane className="h-8 w-8 text-primary"/>
+                                <div>
+                                    <p className="font-semibold text-lg">{flight.airline}</p>
+                                    <p className="text-sm text-muted-foreground">{flight.flightNumber}</p>
+                                </div>
+                            </div>
+
+                            <div className="md:col-span-3 flex items-center justify-between">
+                                <div className="text-center">
+                                    <p className="font-semibold text-xl">{flight.departureTime}</p>
+                                    <p className="text-sm font-bold text-muted-foreground">{flight.origin}</p>
+                                </div>
+                                <div className="flex-1 text-center px-4">
+                                    <p className="text-sm text-muted-foreground">{flight.duration}</p>
+                                    <div className="flex items-center w-full">
+                                        <div className="w-2 h-2 rounded-full bg-muted-foreground"></div>
+                                        <div className="flex-1 border-b-2 border-dotted"></div>
+                                        <ArrowRight className="h-4 w-4 text-muted-foreground -ml-1" />
+                                    </div>
+                                    <p className="text-xs text-primary font-semibold">{flight.stops} Stop(s)</p>
+                                </div>
+                                <div className="text-center">
+                                    <p className="font-semibold text-xl">{flight.arrivalTime}</p>
+                                    <p className="text-sm font-bold text-muted-foreground">{flight.destination}</p>
+                                </div>
+                            </div>
+                            
+                            <div className="md:col-span-1 flex flex-col items-end gap-2 text-right">
+                                <p className="text-2xl font-bold">${flight.price}</p>
+                                <Button asChild className="w-full md:w-auto">
+                                    <Link href={`/booking?type=flight&id=${flight.flightNumber}&price=${flight.price}`}>Book Now</Link>
+                                </Button>
                             </div>
                         </div>
-                        <div className="flex items-center gap-4 text-center my-4 md:my-0 flex-1">
-                            <div>
-                                <p className="font-semibold text-lg">{flight.departureTime}</p>
-                                <p className="text-sm text-muted-foreground">{flight.origin}</p>
-                            </div>
-                            <ArrowRight className="h-5 w-5 text-muted-foreground"/>
-                            <div>
-                                <p className="font-semibold text-lg">{flight.arrivalTime}</p>
-                                <p className="text-sm text-muted-foreground">{flight.destination}</p>
-                            </div>
-                        </div>
-                        <div className="flex flex-col items-end gap-2 ml-auto">
-                            <p className="text-2xl font-bold">${flight.price}</p>
-                            <Button asChild>
-                                <Link href={`/booking?type=flight&id=${flight.flightNumber}&price=${flight.price}`}>Book Now</Link>
-                            </Button>
-                        </div>
+                        {flight.layover && (
+                             <div className="bg-muted/50 p-2 px-4 border-t text-sm text-muted-foreground flex items-center gap-2">
+                                <Clock className="h-4 w-4" />
+                                Layover: {flight.layover}
+                             </div>
+                        )}
                     </Card>
                 ))}
             </div>

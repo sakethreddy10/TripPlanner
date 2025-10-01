@@ -5,11 +5,26 @@
  *
  * - flightSearchWithReasoning - A function that handles the flight search process.
  * - FlightSearchWithReasoningInput - The input type for the flightSearchWithReasoning function.
+ * - FlightWithDetails - The type for a single flight option with all details.
  * - FlightSearchWithReasoningOutput - The return type for the flightSearchWithReasoning function.
  */
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
+
+const FlightWithDetailsSchema = z.object({
+  flightNumber: z.string().describe('The flight number.'),
+  airline: z.string().describe('The airline name.'),
+  departureTime: z.string().describe('The departure time (HH:MM).'),
+  arrivalTime: z.string().describe('The arrival time (HH:MM).'),
+  duration: z.string().describe('The flight duration.'),
+  origin: z.string().describe('The origin airport code (e.g., JFK).'),
+  destination: z.string().describe('The destination airport code (e.g., LHR).'),
+  price: z.number().describe('The price of the flight.'),
+  stops: z.number().describe('The number of stops.'),
+  layover: z.string().optional().describe('Layover duration and location, if applicable.'),
+});
+export type FlightWithDetails = z.infer<typeof FlightWithDetailsSchema>;
 
 const FlightSearchWithReasoningInputSchema = z.object({
   origin: z.string().describe('The origin city or airport code.'),
@@ -23,7 +38,7 @@ const FlightSearchWithReasoningInputSchema = z.object({
 export type FlightSearchWithReasoningInput = z.infer<typeof FlightSearchWithReasoningInputSchema>;
 
 const FlightSearchWithReasoningOutputSchema = z.object({
-  flightOptions: z.array(z.any()).describe('An array of flight options, including details like airline, flight number, departure and arrival times, and price.'),
+  flightOptions: z.array(FlightWithDetailsSchema).describe('An array of flight options, including details like airline, flight number, departure and arrival times, and price.'),
   nearbyAirportsConsidered: z.array(z.string()).optional().describe('Nearby airports considered for origin and destination.'),
   flexibleDatesUsed: z.boolean().optional().describe('Whether flexible dates were used in the search.'),
   alternativeRoutesSuggested: z.array(z.string()).optional().describe('Alternative routes suggested.'),

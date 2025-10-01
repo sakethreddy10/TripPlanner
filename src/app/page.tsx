@@ -14,12 +14,12 @@ import FlightResults from "@/components/flight-results";
 import PackageResults from "@/components/package-results";
 import HotelResults from "@/components/hotel-results";
 import { Skeleton } from "@/components/ui/skeleton";
-import type { FlightSearchWithReasoningOutput } from "@/ai/flows/flight-search-with-reasoning";
+import type { FlightWithDetails } from "@/ai/flows/flight-search-with-reasoning";
 import type { SuggestTravelPackagesOutput } from "@/ai/flows/ai-powered-package-deals";
 import type { Hotel } from "@/lib/types";
 import { Plane, BedDouble, Package, Building, Send } from "lucide-react";
 
-type SearchResults = FlightSearchWithReasoningOutput | SuggestTravelPackagesOutput | { hotels: Hotel[] };
+type SearchResults = { flightOptions: FlightWithDetails[] } | SuggestTravelPackagesOutput | { hotels: Hotel[] };
 
 export default function Home() {
   const searchParams = useSearchParams();
@@ -35,7 +35,7 @@ export default function Home() {
 
   return (
     <div className="flex flex-col gap-8">
-      <section className="relative h-[560px] w-full">
+      <section className="relative h-[500px] w-full">
         {heroImage && (
           <Image
             src={heroImage.imageUrl}
@@ -48,7 +48,9 @@ export default function Home() {
         <div className="absolute inset-0 bg-black/50" />
         <div className="relative z-10 flex h-full flex-col items-center justify-center text-center text-white">
           <div className="container mx-auto px-4">
-            <Card className="p-2 sm:p-4 bg-white/10 backdrop-blur-sm border-white/20">
+            <h1 className="text-4xl md:text-5xl font-bold font-headline mb-4">Your Story Starts Here</h1>
+            <p className="text-lg md:text-xl text-white/90 mb-8 max-w-3xl mx-auto">Discover and book flights, hotels, and packages for your next adventure.</p>
+            <Card className="p-2 sm:p-4 bg-white/10 backdrop-blur-sm border-white/20 max-w-5xl mx-auto">
               <Tabs defaultValue={activeTab} onValueChange={setActiveTab} className="w-full">
                 <TabsList className="grid w-full grid-cols-4 bg-transparent mb-4">
                   <TabsTrigger value="flights" className="text-white data-[state=active]:bg-white/90 data-[state=active]:text-primary"><Plane className="mr-2 h-4 w-4" /> Flights</TabsTrigger>
@@ -57,7 +59,7 @@ export default function Home() {
                    <TabsTrigger value="homestays" className="text-white data-[state=active]:bg-white/90 data-[state=active]:text-primary"><Building className="mr-2 h-4 w-4" /> Homestays</TabsTrigger>
                 </TabsList>
                 <TabsContent value="flights" className="pt-4">
-                  <FlightSearchForm setLoading={setLoading} setResults={handleSetResults} searchFlightsAction={searchFlights} />
+                  <FlightSearchForm setLoading={setLoading} setResults={(data) => handleSetResults(data ? { flightOptions: data } : null)} searchFlightsAction={searchFlights} />
                 </TabsContent>
                 <TabsContent value="hotels" className="pt-4">
                   <HotelSearchForm setLoading={setLoading} setResults={(data) => handleSetResults(data ? { hotels: data } : null)} />
@@ -81,7 +83,7 @@ export default function Home() {
         {loading && <LoadingSkeleton />}
         {!loading && results && (
           <>
-            {activeTab === 'flights' && 'flightOptions' in results && <FlightResults data={results} />}
+            {activeTab === 'flights' && 'flightOptions' in results && <FlightResults data={{flightOptions: results.flightOptions}} />}
             {activeTab === 'hotels' && 'hotels' in results && <HotelResults data={results.hotels} />}
             {activeTab === 'packages' && 'packages' in results && <PackageResults data={results} />}
           </>
