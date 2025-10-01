@@ -4,17 +4,17 @@ import { Toaster } from '@/components/ui/toaster';
 import Header from '@/components/header';
 import Footer from '@/components/footer';
 import { cn } from '@/lib/utils';
-import { Poppins } from 'next/font/google'
+import { Inter } from 'next/font/google';
 
 export const metadata: Metadata = {
   title: 'Make Your Trip',
   description: 'Your ultimate travel planning assistant. Find the best flights, hotels, and package deals.',
 };
 
-const poppins = Poppins({
+const inter = Inter({
   subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700']
-})
+  display: 'swap',
+});
 
 export default function RootLayout({
   children,
@@ -23,7 +23,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="light">
-      <body className={cn('font-body antialiased', 'min-h-screen bg-background font-sans', poppins.className)}>
+      <body className={cn('min-h-screen bg-background font-sans antialiased', inter.className)}>
         <div className="relative flex min-h-screen flex-col">
           <Header />
           <main className="flex-1">{children}</main>
