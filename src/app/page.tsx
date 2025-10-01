@@ -88,16 +88,16 @@ export default function Home() {
       </section>
 
       <section className="container min-h-[400px] pb-16">
-        {loading && <LoadingAnimation />}
-        {!loading && results && (
+        {loading ? (
+            <LoadingAnimation />
+        ) : results ? (
           <div className="animate-fade-in-up">
             {activeTab === 'flights' && 'flightOptions' in results && <FlightResults data={{flightOptions: results.flightOptions}} />}
             {activeTab === 'hotels' && 'hotels' in results && <HotelResults data={results.hotels} />}
             {activeTab === 'packages' && 'packages' in results && <PackageResults data={results} />}
           </div>
-        )}
-         {!loading && !results && (
-           <div className="flex flex-col items-center justify-center text-center text-muted-foreground pt-8">
+        ) : (
+           <div className="flex h-[400px] flex-col items-center justify-center text-center text-muted-foreground">
             <Plane className="w-16 h-16 mb-4 text-primary/30" />
             <h2 className="text-2xl font-semibold text-foreground mb-2">Search to discover</h2>
             <p>Your travel results will appear here.</p>
@@ -153,7 +153,7 @@ export default function Home() {
 }
 
 const LoadingAnimation = () => (
-    <div className="flex flex-col items-center justify-center py-16">
+    <div className="flex flex-col items-center justify-center h-[400px]">
         <div className="relative">
             <Plane className="w-24 h-24 text-primary animate-fly" />
         </div>

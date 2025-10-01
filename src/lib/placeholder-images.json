@@ -57,26 +57,26 @@
     {
       "id": "discovery-1",
       "description": "Bali, Indonesia",
-      "imageUrl": "https://images.unsplash.com/photo-1547282582-1093c67d6c6e?q=80&w=2070&auto=format&fit=crop",
+      "imageUrl": "https://images.unsplash.com/photo-1547282582-1093c67d6c6e?q=80&w=1080&auto=format&fit=crop",
       "imageHint": "bali temple"
     },
     {
       "id": "discovery-2",
       "description": "Santorini, Greece",
-      "imageUrl": "https://images.unsplash.com/photo-1579978924440-087c53d16b14?q=80&w=2070&auto=format&fit=crop",
+      "imageUrl": "https://images.unsplash.com/photo-1579978924440-087c53d16b14?q=80&w=1080&auto=format&fit=crop",
       "imageHint": "santorini greece"
     },
     {
       "id": "discovery-3",
       "description": "Kyoto, Japan",
-      "imageUrl": "https://images.unsplash.com/photo-1528181304800-259b08848526?q=80&w=2070&auto=format&fit=crop",
+      "imageUrl": "https://images.unsplash.com/photo-1528181304800-259b08848526?q=80&w=1080&auto=format&fit=crop",
       "imageHint": "kyoto shrine"
     },
     {
       "id": "discovery-4",
       "description": "Reykjavík, Iceland",
-      "imageUrl": "https://images.unsplash.com/photo-1502472421379-3c8c7f0a9112?q=80&w=2070&auto=format&fit=crop",
-      "imageHint": "iceland northern lights"
+      "imageUrl": "https://images.unsplash.com/photo-1502472421379-3c8c7f0a9112?q=80&w=1080&auto=format&fit=crop",
+      "imageHint": "iceland northern"
     }
   ]
 }
