@@ -1,3 +1,58 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-background",
+      "description": "Airplane wing over clouds at sunset",
+      "imageUrl": "https://images.unsplash.com/photo-1565444007614-6b38c78224df?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxhaXJwbGFuZSUyMHN1bnNldHxlbnwwfHx8fDE3NTkyOTgxODV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "airplane sunset"
+    },
+    {
+      "id": "hotel-1",
+      "description": "Modern hotel exterior with a pool",
+      "imageUrl": "https://images.unsplash.com/photo-1759038085872-c4bf91b63989?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxtb2Rlcm4lMjBob3RlbHxlbnwwfHx8fDE3NTkyNzE3MjV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "modern hotel"
+    },
+    {
+      "id": "hotel-2",
+      "description": "Luxury hotel lobby with elegant seating",
+      "imageUrl": "https://images.unsplash.com/photo-1758448511533-e1502259fff6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxsdXh1cnklMjBsb2JieXxlbnwwfHx8fDE3NTkyNzQyODB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "luxury lobby"
+    },
+    {
+      "id": "hotel-3",
+      "description": "Cozy hotel room with a city view",
+      "imageUrl": "https://images.unsplash.com/photo-1590490360182-c33d57733427?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxob3RlbCUyMHJvb218ZW58MHx8fHwxNzU5Mjk4MTg1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "hotel room"
+    },
+    {
+      "id": "hotel-4",
+      "description": "Boutique hotel with a charming facade",
+      "imageUrl": "https://images.unsplash.com/photo-1683914791736-9b0e739565e4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxib3V0aXF1ZSUyMGhvdGVsfGVufDB8fHx8MTc1OTE4MTE3MHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "boutique hotel"
+    },
+    {
+      "id": "package-paris",
+      "description": "Eiffel Tower in Paris at sunset",
+      "imageUrl": "https://images.unsplash.com/photo-1645573324217-17cd62e55151?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxwYXJpcyUyMGVpZmZlbHxlbnwwfHx8fDE3NTkyNTQzNTJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "paris eiffel"
+    },
+    {
+      "id": "package-tokyo",
+      "description": "Shibuya crossing in Tokyo at night",
+      "imageUrl": "https://images.unsplash.com/photo-1669629229839-325cce20fab1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8dG9reW8lMjBuaWdodHxlbnwwfHx8fDE3NTkyMDYwNzB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "tokyo night"
+    },
+    {
+      "id": "package-rome",
+      "description": "The Colosseum in Rome",
+      "imageUrl": "https://images.unsplash.com/photo-1604580864964-0462f5d5b1a8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxyb21lJTIwY29sb3NzZXVtfGVufDB8fHx8MTc1OTI3MzAzNXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "rome colosseum"
+    },
+    {
+      "id": "package-beach",
+      "description": "Tropical beach with white sand and turquoise water",
+      "imageUrl": "https://images.unsplash.com/photo-1603477849227-705c424d1d80?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx0cm9waWNhbCUyMGJlYWNofGVufDB8fHx8MTc1OTI5ODE4NXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "tropical beach"
+    }
+  ]
 }
