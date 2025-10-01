@@ -80,16 +80,17 @@ export default function Home() {
       </section>
 
       <section className="container min-h-[400px] pb-16">
-        {loading && <LoadingSkeleton />}
+        {loading && <LoadingAnimation />}
         {!loading && results && (
-          <>
+          <div className="animate-fade-in-up">
             {activeTab === 'flights' && 'flightOptions' in results && <FlightResults data={{flightOptions: results.flightOptions}} />}
             {activeTab === 'hotels' && 'hotels' in results && <HotelResults data={results.hotels} />}
             {activeTab === 'packages' && 'packages' in results && <PackageResults data={results} />}
-          </>
+          </div>
         )}
          {!loading && !results && (
-           <div className="text-center text-muted-foreground pt-8">
+           <div className="flex flex-col items-center justify-center text-center text-muted-foreground pt-8">
+            <Plane className="w-16 h-16 mb-4 text-primary/30" />
             <h2 className="text-2xl font-semibold text-foreground mb-2">Search to discover</h2>
             <p>Your travel results will appear here.</p>
            </div>
@@ -113,18 +114,11 @@ export default function Home() {
   );
 }
 
-const LoadingSkeleton = () => (
-  <div className="space-y-6">
-    <Skeleton className="h-10 w-1/3" />
-    <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-      {[...Array(3)].map((_, i) => (
-        <Card key={i} className="p-4 space-y-4">
-          <Skeleton className="h-40 w-full" />
-          <Skeleton className="h-6 w-3/4" />
-          <Skeleton className="h-4 w-1/2" />
-          <Skeleton className="h-10 w-1/3 ml-auto" />
-        </Card>
-      ))}
+const LoadingAnimation = () => (
+    <div className="flex flex-col items-center justify-center py-16">
+        <div className="relative">
+            <Plane className="w-24 h-24 text-primary animate-fly" />
+        </div>
+        <p className="mt-4 text-lg font-semibold text-muted-foreground animate-pulse">Searching for the best deals...</p>
     </div>
-  </div>
 );
