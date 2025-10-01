@@ -28,7 +28,7 @@ export default function FlightResults({ data }: FlightResultsProps) {
 
     return (
         <div className="space-y-8">
-            <h2 className="text-3xl font-bold tracking-tight text-center md:text-left font-headline">Available Flights</h2>
+            <h2 className="text-3xl font-bold tracking-tight text-center font-headline">Available Flights</h2>
 
             {(data.nearbyAirportsConsidered?.length || data.flexibleDatesUsed || data.alternativeRoutesSuggested?.length) && (
                 <Alert>

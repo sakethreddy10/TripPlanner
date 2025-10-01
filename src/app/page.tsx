@@ -5,7 +5,7 @@ import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import { searchFlights, searchPackages } from "@/lib/actions";
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { Card } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { FlightSearchForm } from "@/components/flight-search-form";
 import { PackageSearchForm } from "@/components/package-search-form";
@@ -17,7 +17,8 @@ import { Skeleton } from "@/components/ui/skeleton";
 import type { FlightWithDetails } from "@/ai/flows/flight-search-with-reasoning";
 import type { SuggestTravelPackagesOutput } from "@/ai/flows/ai-powered-package-deals";
 import type { Hotel } from "@/lib/types";
-import { Plane, BedDouble, Package, Building, Send } from "lucide-react";
+import { Plane, BedDouble, Package, Building, Send, Compass } from "lucide-react";
+import Link from "next/link";
 
 type SearchResults = { flightOptions: FlightWithDetails[] } | SuggestTravelPackagesOutput | { hotels: Hotel[] };
 
@@ -28,6 +29,13 @@ export default function Home() {
   const [results, setResults] = React.useState<SearchResults | null>(null);
   const [loading, setLoading] = React.useState(false);
   const heroImage = PlaceHolderImages.find(p => p.id === 'hero-background');
+
+  const discoveryDestinations = [
+    PlaceHolderImages.find(p => p.id === 'discovery-1'),
+    PlaceHolderImages.find(p => p.id === 'discovery-2'),
+    PlaceHolderImages.find(p => p.id === 'discovery-3'),
+    PlaceHolderImages.find(p => p.id === 'discovery-4'),
+  ].filter(Boolean);
 
   const handleSetResults = (data: SearchResults | null) => {
     setResults(data);
@@ -95,6 +103,36 @@ export default function Home() {
             <p>Your travel results will appear here.</p>
            </div>
          )}
+      </section>
+
+      <section className="py-16">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-12">
+            <Compass className="h-10 w-10 text-primary mx-auto mb-4" />
+            <h2 className="text-3xl font-bold font-headline">Best Discoveries For You</h2>
+            <p className="text-muted-foreground mt-2 max-w-2xl mx-auto">Explore our handpicked selection of incredible destinations. Your next adventure awaits!</p>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {discoveryDestinations.map((dest) => (
+              dest &&
+              <Link href={`/?tab=packages&destination=${dest.description.split(',')[0]}`} key={dest.id}>
+                <Card className="overflow-hidden group transition-transform hover:scale-105 hover:shadow-xl">
+                    <div className="relative h-64 w-full">
+                        <Image
+                            src={dest.imageUrl}
+                            alt={dest.description}
+                            data-ai-hint={dest.imageHint}
+                            fill
+                            className="object-cover"
+                        />
+                         <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+                        <CardTitle className="absolute bottom-4 left-4 text-white font-bold text-xl group-hover:text-primary transition-colors">{dest.description}</CardTitle>
+                    </div>
+                </Card>
+              </Link>
+            ))}
+          </div>
+        </div>
       </section>
 
       <section className="bg-muted py-16">
