@@ -63,7 +63,7 @@
     {
       "id": "discovery-2",
       "description": "Santorini, Greece",
-      "imageUrl": "https://images.unsplash.com/photo-1563789031959-4c02bcb40312?q=80&w=1080&auto=format&fit=crop",
+      "imageUrl": "https://images.unsplash.com/photo-1588358628945-34190b4351ef?q=80&w=1080&auto=format&fit=crop",
       "imageHint": "santorini greece"
     },
     {
@@ -75,7 +75,7 @@
     {
       "id": "discovery-4",
       "description": "Reykjavík, Iceland",
-      "imageUrl": "https://images.unsplash.com/photo-1502472421379-3c8c7f0a9112?q=80&w=1080&auto=format&fit=crop",
+      "imageUrl": "https://images.unsplash.com/photo-1534323973549-31121b6a22d7?q=80&w=1080&auto=format&fit=crop",
       "imageHint": "iceland northern"
     }
   ]

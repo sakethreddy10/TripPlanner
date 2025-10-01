@@ -5,8 +5,9 @@ import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { Menu, Plane } from "lucide-react";
+import { Menu } from "lucide-react";
 import { Logo } from "@/components/logo";
+import { useAuth } from "@/hooks/use-auth";
 
 const navLinks = [
   { href: "/?tab=flights", label: "Flights" },
@@ -16,6 +17,7 @@ const navLinks = [
 
 export default function Header() {
   const pathname = usePathname();
+  const { user, logout } = useAuth();
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -78,14 +80,22 @@ export default function Header() {
         </div>
         
         <div className="flex flex-1 items-center justify-end space-x-4">
-            <Button variant="ghost" asChild>
-                <Link href="/login">Log in</Link>
-            </Button>
-            <Button asChild>
-                <Link href="/register">Register</Link>
-            </Button>
+            {user ? (
+                <Button variant="ghost" onClick={logout}>Logout</Button>
+            ) : (
+                <>
+                    <Button variant="ghost" asChild>
+                        <Link href="/login">Log in</Link>
+                    </Button>
+                    <Button asChild>
+                        <Link href="/register">Register</Link>
+                    </Button>
+                </>
+            )}
         </div>
       </div>
     </header>
   );
 }
+
+    
