@@ -40,8 +40,8 @@
       "id": "discovery-1",
       "description": "Paris, France",
       "subtext": "Experience the city of love with iconic landmarks",
-      "imageUrl": "https://images.unsplash.com/photo-1550345332-09e3ac987658?q=80&w=1080&auto=format&fit=crop",
-      "imageHint": "paris night",
+      "imageUrl": "https://images.unsplash.com/photo-1502602898429-373b5fba45f6?q=80&w=1080&auto=format&fit=crop",
+      "imageHint": "eiffel tower",
       "rating": 4.8,
       "discount": 20,
       "price": "45,999"
