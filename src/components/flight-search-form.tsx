@@ -80,8 +80,8 @@ export function FlightSearchForm({ setLoading, setResults, searchFlightsAction }
   return (
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)} className="bg-white p-4 rounded-lg shadow-lg text-left">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-end">
-            <div className="lg:col-span-5 grid grid-cols-5 items-center gap-2">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-4 gap-y-4 items-end">
+            <div className="lg:col-span-4 grid grid-cols-5 items-center gap-2">
                 <div className="col-span-2">
                     <FormField
                         control={form.control}
@@ -119,7 +119,7 @@ export function FlightSearchForm({ setLoading, setResults, searchFlightsAction }
                 </div>
             </div>
 
-            <div className="lg:col-span-3 grid grid-cols-2 gap-2">
+            <div className="lg:col-span-4 grid grid-cols-2 gap-4">
                 <FormField
                 control={form.control}
                 name="departureDate"
