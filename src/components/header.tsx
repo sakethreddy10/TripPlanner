@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
@@ -12,13 +12,14 @@ import { useAuth } from "@/hooks/use-auth";
 const navLinks = [
   { href: "/?tab=flights", label: "Flights" },
   { href: "/?tab=hotels", label: "Hotels" },
-  { href: "/?tab=holidays", label: "Holidays" },
-  { href: "/?tab=deals", label: "Deals" },
+  { href: "/?tab=packages", label: "Packages" },
 ];
 
 export default function Header() {
   const pathname = usePathname();
+  const searchParams = useSearchParams();
   const { user, logout } = useAuth();
+  const activeTab = searchParams.get('tab');
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-card">
@@ -30,14 +31,14 @@ export default function Header() {
               TravelHub
             </span>
           </Link>
-          <nav className="flex items-center space-x-6 text-sm font-medium">
+          <nav className="flex items-center space-x-8 text-sm font-medium">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
                 className={cn(
                   "transition-colors hover:text-primary text-foreground/80",
-                   (pathname === '/' && new URLSearchParams(window.location.search).get('tab') === link.label.toLowerCase()) || (link.href !== "/" && pathname.startsWith(link.href))
+                   (pathname === '/' && activeTab === link.label.toLowerCase())
                     ? "text-primary font-semibold"
                     : ""
                 )}
@@ -69,7 +70,7 @@ export default function Header() {
                     href={link.href}
                     className={cn(
                       "transition-colors hover:text-primary text-lg",
-                      (pathname === '/' && new URLSearchParams(window.location.search).get('tab') === link.label.toLowerCase()) || (link.href !== "/" && pathname.startsWith(link.href))
+                      (pathname === '/' && activeTab === link.label.toLowerCase())
                         ? "text-primary"
                         : "text-foreground/80"
                     )}
