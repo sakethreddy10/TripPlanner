@@ -8,7 +8,7 @@ import { Inter } from 'next/font/google';
 import { AuthProvider } from '@/context/auth-context';
 
 export const metadata: Metadata = {
-  title: 'Make Your Trip',
+  title: 'TravelHub',
   description: 'Your ultimate travel planning assistant. Find the best flights, hotels, and package deals.',
 };
 
@@ -38,5 +38,3 @@ export default function RootLayout({
     </html>
   );
 }
-
-    

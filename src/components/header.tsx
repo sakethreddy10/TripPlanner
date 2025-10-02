@@ -12,7 +12,8 @@ import { useAuth } from "@/hooks/use-auth";
 const navLinks = [
   { href: "/?tab=flights", label: "Flights" },
   { href: "/?tab=hotels", label: "Hotels" },
-  { href: "/?tab=packages", label: "Packages" },
+  { href: "/?tab=holidays", label: "Holidays" },
+  { href: "/?tab=deals", label: "Deals" },
 ];
 
 export default function Header() {
@@ -20,13 +21,13 @@ export default function Header() {
   const { user, logout } = useAuth();
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="container flex h-14 items-center">
+    <header className="sticky top-0 z-50 w-full border-b bg-card">
+      <div className="container flex h-16 items-center">
         <div className="mr-4 hidden md:flex">
           <Link href="/" className="mr-6 flex items-center space-x-2">
-            <Logo className="h-6 w-6 text-primary" />
-            <span className="hidden font-bold sm:inline-block font-headline">
-              Make Your Trip
+            <Logo className="h-8 w-8 text-primary" />
+            <span className="hidden font-bold text-xl sm:inline-block font-headline">
+              TravelHub
             </span>
           </Link>
           <nav className="flex items-center space-x-6 text-sm font-medium">
@@ -35,8 +36,10 @@ export default function Header() {
                 key={link.href}
                 href={link.href}
                 className={cn(
-                  "transition-colors hover:text-primary",
-                  pathname === link.href ? "text-primary" : "text-foreground/60"
+                  "transition-colors hover:text-primary text-foreground/80",
+                   (pathname === '/' && new URLSearchParams(window.location.search).get('tab') === link.label.toLowerCase()) || (link.href !== "/" && pathname.startsWith(link.href))
+                    ? "text-primary font-semibold"
+                    : ""
                 )}
               >
                 {link.label}
@@ -57,7 +60,7 @@ export default function Header() {
             <SheetContent side="left">
               <Link href="/" className="mr-6 flex items-center space-x-2 mb-6">
                 <Logo className="h-6 w-6 text-primary" />
-                <span className="font-bold font-headline">Make Your Trip</span>
+                <span className="font-bold font-headline">TravelHub</span>
               </Link>
               <nav className="flex flex-col space-y-4">
                 {navLinks.map((link) => (
@@ -66,7 +69,7 @@ export default function Header() {
                     href={link.href}
                     className={cn(
                       "transition-colors hover:text-primary text-lg",
-                      pathname === link.href
+                      (pathname === '/' && new URLSearchParams(window.location.search).get('tab') === link.label.toLowerCase()) || (link.href !== "/" && pathname.startsWith(link.href))
                         ? "text-primary"
                         : "text-foreground/80"
                     )}
@@ -85,10 +88,10 @@ export default function Header() {
             ) : (
                 <>
                     <Button variant="ghost" asChild>
-                        <Link href="/login">Log in</Link>
+                        <Link href="/login">Login</Link>
                     </Button>
                     <Button asChild>
-                        <Link href="/register">Register</Link>
+                        <Link href="/register">Sign Up</Link>
                     </Button>
                 </>
             )}
@@ -97,5 +100,3 @@ export default function Header() {
     </header>
   );
 }
-
-    

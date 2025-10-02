@@ -7,11 +7,11 @@ export default function AuthLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-muted/50 p-4">
+    <div className="flex min-h-screen flex-col items-center justify-center bg-muted p-4">
        <div className="absolute top-8 left-8">
             <Link href="/" className="flex items-center space-x-2 text-foreground/80 hover:text-foreground">
-                <Logo className="h-6 w-6" />
-                <span className="font-bold font-headline">Make Your Trip</span>
+                <Logo className="h-8 w-8 text-primary" />
+                <span className="font-bold text-xl font-headline">TravelHub</span>
             </Link>
         </div>
       {children}

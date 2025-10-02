@@ -5,7 +5,7 @@ import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import { searchFlights, searchPackages } from "@/lib/actions";
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { FlightSearchForm } from "@/components/flight-search-form";
 import { PackageSearchForm } from "@/components/package-search-form";
@@ -17,8 +17,10 @@ import { Skeleton } from "@/components/ui/skeleton";
 import type { FlightWithDetails } from "@/ai/flows/flight-search-with-reasoning";
 import type { SuggestTravelPackagesOutput } from "@/ai/flows/ai-powered-package-deals";
 import type { Hotel } from "@/lib/types";
-import { Plane, BedDouble, Package, Building, Send, Compass } from "lucide-react";
+import { Plane, BedDouble, Package, Building, Send, Compass, Star } from "lucide-react";
 import Link from "next/link";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 
 type SearchResults = { flightOptions: FlightWithDetails[] } | SuggestTravelPackagesOutput | { hotels: Hotel[] };
 
@@ -105,31 +107,48 @@ export default function Home() {
          )}
       </section>
 
-      <section className="py-16">
+      <section className="bg-background py-16">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
-            <Compass className="h-10 w-10 text-primary mx-auto mb-4" />
-            <h2 className="text-3xl font-bold font-headline">Best Discoveries For You</h2>
-            <p className="text-muted-foreground mt-2 max-w-2xl mx-auto">Explore our handpicked selection of incredible destinations. Your next adventure awaits!</p>
+            <h2 className="text-3xl font-bold font-headline">Popular Destinations</h2>
+            <p className="text-muted-foreground mt-2 max-w-2xl mx-auto">Explore our handpicked selection of the world&apos;s most stunning locations</p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {discoveryDestinations.map((dest) => (
               dest &&
-              <Link href={`/?tab=packages&destination=${dest.description.split(',')[0]}`} key={dest.id}>
-                <Card className="overflow-hidden group transition-transform hover:scale-105 hover:shadow-xl">
-                    <div className="relative h-64 w-full">
-                        <Image
-                            src={dest.imageUrl}
-                            alt={dest.description}
-                            data-ai-hint={dest.imageHint}
-                            fill
-                            className="object-cover"
-                        />
-                         <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-                        <CardTitle className="absolute bottom-4 left-4 text-white font-bold text-xl group-hover:text-primary transition-colors">{dest.description}</CardTitle>
+              <Card key={dest.id} className="overflow-hidden group transition-shadow hover:shadow-xl flex flex-col">
+                  <div className="relative h-64 w-full">
+                      <Image
+                          src={dest.imageUrl}
+                          alt={dest.description}
+                          data-ai-hint={dest.imageHint}
+                          fill
+                          className="object-cover"
+                      />
+                      <div className="absolute top-2 left-2">
+                        <Badge variant="default" className="bg-black/60 text-white border-none backdrop-blur-sm flex items-center gap-1">
+                          <Star className="h-3 w-3 fill-amber-400 text-amber-400" /> {dest.rating?.toFixed(1)}
+                        </Badge>
+                      </div>
+                      <div className="absolute top-2 right-2">
+                        <Badge variant="destructive" className="bg-accent text-accent-foreground border-none">
+                          {dest.discount}% OFF
+                        </Badge>
+                      </div>
+                  </div>
+                  <CardHeader>
+                      <CardTitle className="text-xl">{dest.description}</CardTitle>
+                      <p className="text-sm text-muted-foreground pt-1">{dest.subtext}</p>
+                  </CardHeader>
+                  <CardContent className="flex-grow"></CardContent>
+                  <CardFooter className="flex justify-between items-center">
+                    <div>
+                      <p className="text-sm text-muted-foreground">Starting from</p>
+                      <p className="text-lg font-bold text-foreground">₹{dest.price}</p>
                     </div>
-                </Card>
-              </Link>
+                    <Button variant="outline" className="border-accent text-accent hover:bg-accent hover:text-accent-foreground">View Details</Button>
+                  </CardFooter>
+              </Card>
             ))}
           </div>
         </div>
